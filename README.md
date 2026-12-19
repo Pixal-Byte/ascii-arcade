@@ -13,3 +13,7 @@ The project is at the overview stage: there is not yet an application implementa
 ## Status
 
 No application code or installation workflow is available yet. Setup and usage instructions will be added when the project has a runnable implementation.
+
+## Agent guidance
+
+See [AGENTS.md](AGENTS.md) for repository guidance. Matt Pocock engineering skills use the repository-specific issue tracker, triage-label, and domain-doc conventions in [`docs/agents/`](docs/agents/).
