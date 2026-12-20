@@ -4,6 +4,9 @@ This context describes the terminal arcade experience and its user-facing views.
 
 ## Language
 
+**Game**:
+A playable arcade experience offered by ASCII Arcade; it may include multiple screens.
+
 **Screen**:
-A distinct view within the arcade application, such as a main menu or an individual game.
+A distinct view within the arcade application, such as the main menu or a game view.
 _Avoid_: Window
