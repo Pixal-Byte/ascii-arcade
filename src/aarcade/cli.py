@@ -5,6 +5,7 @@ from collections.abc import Sequence
 
 from textual.app import App
 
+from .game_launch import create_game_screen
 from .game_metadata import GameMetadata
 from .main_menu_screen import MainMenuScreen
 
@@ -18,6 +19,10 @@ class ArcadeApp(App):
 
     def get_default_screen(self) -> MainMenuScreen:
         return MainMenuScreen(self.games)
+
+    def launch_game(self, game: GameMetadata) -> None:
+        """Launch a selected game's initial screen."""
+        self.push_screen(create_game_screen(game))
 
 
 def main(argv: Sequence[str] | None = None) -> int:

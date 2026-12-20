@@ -1,4 +1,4 @@
-"""Main menu and UI-only game placeholder screens."""
+"""Main menu screen for selecting registered games."""
 
 from collections.abc import Sequence
 
@@ -11,7 +11,7 @@ from .game_metadata import GameMetadata
 
 
 class MainMenuScreen(BaseScreen):
-    """Display available games and open their placeholder screens."""
+    """Display available games and launch the selected game."""
 
     def __init__(self, games: Sequence[GameMetadata]) -> None:
         super().__init__()
@@ -39,17 +39,4 @@ class MainMenuScreen(BaseScreen):
             self.query_one("#game-list", ListView).focus()
 
     def on_list_view_selected(self, event: ListView.Selected) -> None:
-        self.app.push_screen(GamePlaceholderScreen(self.games[event.index]))
-
-
-class GamePlaceholderScreen(BaseScreen):
-    """Show game metadata while gameplay is not implemented."""
-
-    def __init__(self, game: GameMetadata) -> None:
-        super().__init__()
-        self.game = game
-
-    def compose_content(self) -> ComposeResult:
-        yield Static(self.game.name, classes="screen-heading")
-        yield Static(self.game.short_description)
-        yield Static("Gameplay is not implemented yet.")
+        self.app.launch_game(self.games[event.index])

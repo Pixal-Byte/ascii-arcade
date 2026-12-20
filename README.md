@@ -2,7 +2,7 @@
 
 ASCII Arcade is an early-stage Python project for playing arcade games in a terminal UI. It uses [Textual](https://textual.textualize.io/) for its interface and aims for an ASCII-faithful presentation.
 
-The project currently provides a reusable base screen, package metadata, a selectable main menu, a UI-only placeholder screen for selected games, and a runnable `ascii-arcade` command that launches an empty main menu. It does not yet include gameplay or a supported game list.
+The project currently provides a reusable base screen, package metadata, a selectable main menu, deferred launching for registered game entrypoints, and a runnable `ascii-arcade` command that launches an empty main menu. It does not yet include a supported game list.
 
 ## Project direction
 
@@ -12,7 +12,7 @@ The project currently provides a reusable base screen, package metadata, a selec
 
 ## Status
 
-The base screen defines a required content hook and guarded Escape-to-back action. The main menu displays supplied game metadata and opens a placeholder screen. The installed `ascii-arcade` command starts the main menu with no registered games; gameplay and game discovery are not implemented.
+The base screen defines a required content hook and guarded Escape-to-back action. The main menu displays supplied game metadata and launches a selected game's entrypoint. The installed `ascii-arcade` command starts the main menu with no registered games; game discovery is not implemented.
 
 ## Development
 
