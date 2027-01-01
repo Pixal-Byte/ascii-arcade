@@ -271,6 +271,24 @@ def test_stock_is_initial_focus_and_new_game_key_does_not_restart_early() -> Non
     asyncio.run(run_test())
 
 
+def test_empty_tableau_columns_show_slot_and_focus() -> None:
+    screen = KlondikeScreen()
+    screen.game.tableau[0] = []
+    screen.game.tableau[2] = []
+
+    board = screen.render_board().split("\nTABLEAU\n", 1)[1].splitlines()
+    assert board[1][:6].strip() == "--"
+    assert board[1][12:18].strip() == "--"
+
+    screen.game.waste = [Card(9, "H", True)]
+    screen.selected = (("waste", 0), None)
+    screen.focus_index = 8
+
+    board = screen.render_board().split("\nTABLEAU\n", 1)[1].splitlines()
+    assert board[1][:6].strip() == "--"
+    assert board[1][12:18].strip() == ">--<"
+
+
 @pytest.mark.parametrize("rank", [11, 12, 13])
 def test_focused_face_cards_remain_visible(rank: int) -> None:
     class KlondikeApp(App):
