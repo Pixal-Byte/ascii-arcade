@@ -324,7 +324,11 @@ class KlondikeScreen(BaseScreen):
         for row in range(height):
             cells: list[str] = []
             for column_index, column in enumerate(self.game.tableau):
-                if row >= len(column):
+                if not column:
+                    token = "--"
+                    if focus == ("tableau", column_index):
+                        token = ">--<"
+                elif row >= len(column):
                     token = ""
                 elif column[row].face_up:
                     token = column[row].code
