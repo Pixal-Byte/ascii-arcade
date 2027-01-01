@@ -9,6 +9,14 @@ from .game_launch import create_game_screen
 from .game_metadata import GameMetadata
 from .main_menu_screen import MainMenuScreen
 
+BUILT_IN_GAMES = (
+    GameMetadata(
+        "Klondike Solitaire",
+        "Play a single-player game of Klondike Solitaire.",
+        "aarcade.klondike:start",
+    ),
+)
+
 
 class ArcadeApp(App):
     """Run the main menu for a sequence of available games."""
@@ -33,5 +41,5 @@ def main(argv: Sequence[str] | None = None) -> int:
         print("usage: ascii-arcade", file=sys.stderr)
         return 2
 
-    ArcadeApp(()).run()
+    ArcadeApp(BUILT_IN_GAMES).run()
     return 0
