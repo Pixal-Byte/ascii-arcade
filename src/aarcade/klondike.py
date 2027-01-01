@@ -188,7 +188,7 @@ class KlondikeScreen(BaseScreen):
 
     def compose_content(self) -> ComposeResult:
         yield Static("KLONDIKE SOLITAIRE", classes="screen-heading")
-        yield Static(self.render_board(), id="board")
+        yield Static(self.render_board(), id="board", markup=False)
         yield Static(self.message, id="status")
         yield Static("", id="victory")
 

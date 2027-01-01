@@ -271,6 +271,30 @@ def test_stock_is_initial_focus_and_new_game_key_does_not_restart_early() -> Non
     asyncio.run(run_test())
 
 
+@pytest.mark.parametrize("rank", [11, 12, 13])
+def test_focused_face_cards_remain_visible(rank: int) -> None:
+    class KlondikeApp(App):
+        def get_default_screen(self) -> KlondikeScreen:
+            return KlondikeScreen()
+
+    async def run_test() -> None:
+        app = KlondikeApp()
+        async with app.run_test():
+            screen = app.screen
+            card = Card(rank, "S", True)
+            screen.game.tableau[0] = [card]
+            screen.tableau_cursor[0] = 0
+            screen.focus_index = 6
+            screen._refresh()
+
+            board = screen.query_one("#board", Static)
+
+            assert screen.selected is None
+            assert card.code in board.render().plain
+
+    asyncio.run(run_test())
+
+
 def test_game_has_no_opponent_or_extra_gameplay_features() -> None:
     game = KlondikeGame(ordered_deck())
     screen = KlondikeScreen()
